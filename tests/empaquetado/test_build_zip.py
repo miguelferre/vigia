@@ -42,12 +42,12 @@ def test_la_version_sale_de_init_y_pyproject_la_lee_como_dinamica():
     assert datos["tool"]["hatch"]["version"]["path"] == "src/vigia/__init__.py"
 
 
-def test_la_version_vale_1_0_0_en_todas_las_fuentes():
+def test_la_version_vale_1_0_1_en_todas_las_fuentes():
     import vigia
 
-    assert vigia.__version__ == "1.0.0"
+    assert vigia.__version__ == "1.0.1"
     assert bs.app_version() == vigia.__version__
-    assert bs.out_dir_for(vigia.__version__, None).name == "vigia-1.0.0-win64"
+    assert bs.out_dir_for(vigia.__version__, None).name == "vigia-1.0.1-win64"
 
 
 def test_ningun_fichero_fija_la_version_vieja():

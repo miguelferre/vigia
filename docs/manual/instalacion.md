@@ -21,8 +21,8 @@ permisos de administrador.
 | `LICENSE`, `NOTICE`, `TERCEROS.txt` | Licencia de Vigía y las de los componentes de terceros |
 | `runtime\` | Python embebido y las bibliotecas. No lo toques |
 
-Junto al zip hay dos ficheros más: `vigia-1.0.0-win64.zip.sha256`, con la huella
-del zip, y `vigia-1.0.0-win64.zip.MANIFIESTO.txt`, con la lista de ficheros, sus tamaños y las
+Junto al zip hay dos ficheros más: `vigia-1.0.1-win64.zip.sha256`, con la huella
+del zip, y `vigia-1.0.1-win64.zip.MANIFIESTO.txt`, con la lista de ficheros, sus tamaños y las
 versiones de los paquetes.
 
 ## Pasos
@@ -30,10 +30,10 @@ versiones de los paquetes.
 1. **Comprueba la huella.** En una consola de PowerShell, en la carpeta del zip:
 
    ```
-   Get-FileHash vigia-1.0.0-win64.zip -Algorithm SHA256
+   Get-FileHash vigia-1.0.1-win64.zip -Algorithm SHA256
    ```
 
-   El resultado debe coincidir con el contenido de `vigia-1.0.0-win64.zip.sha256`.
+   El resultado debe coincidir con el contenido de `vigia-1.0.1-win64.zip.sha256`.
    Si no coincide, descarga el zip otra vez.
 
 2. **Extrae el zip entero** en una carpeta tuya, con una ruta corta y sin

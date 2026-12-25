@@ -29,7 +29,7 @@ upload it.
 
 ## Status
 
-Version 1.0.0, for 64-bit Windows 11 only. Vigía works with tabular data and three
+Version 1.0.1, for 64-bit Windows 11 only. Vigía works with tabular data and three
 types of task:
 
 | Task type | What the model predicts | Example |
@@ -73,13 +73,13 @@ fails.
 
 ## Installing from the zip
 
-1. Download `vigia-1.0.0-win64.zip` and its `vigia-1.0.0-win64.zip.sha256` file.
+1. Download `vigia-1.0.1-win64.zip` and its `vigia-1.0.1-win64.zip.sha256` file.
    The `.sha256` file sits next to the zip, not inside it. Check the hash before
-   you extract (in PowerShell: `Get-FileHash vigia-1.0.0-win64.zip`; the result
+   you extract (in PowerShell: `Get-FileHash vigia-1.0.1-win64.zip`; the result
    must match the one in the `.sha256` file).
 2. Extract the zip into a folder of your own, for example `C:\Vigia`. Extract all
    of it: do not move individual files. The zip creates a nested folder,
-   `vigia-1.0.0-win64\` (for example `C:\Vigia\vigia-1.0.0-win64\`): `Vigia.cmd` is
+   `vigia-1.0.1-win64\` (for example `C:\Vigia\vigia-1.0.1-win64\`): `Vigia.cmd` is
    inside it.
 3. Double-click `Vigia.cmd`. Vigía opens the browser on its own.
 
