@@ -1,5 +1,7 @@
 # Vigía
 
+**Español** · [English](README.en.md)
+
 Vigía vigila modelos de IA en producción. Es un programa local para
 Windows, sin código: lo arrancas con doble clic y lo usas en el navegador. Mide
 la calidad, la equidad entre grupos y la deriva de un modelo, explica sus
@@ -53,6 +55,11 @@ explicabilidad con un motor propio de código abierto. Lo que lleva esta versió
 ![Vigía con un modelo de regresión: datos sintéticos](docs/manual/img/regresion.png)
 
 *Modelo de regresión. Los datos son sintéticos.*
+
+![Capa humana: cuánto corrigen los profesionales al modelo, por grupo de edad](docs/manual/img/capa-humana.png)
+
+*Capa humana: cuánto corrigen los profesionales al modelo, por grupo de edad, y
+las alertas cruzadas. Los datos son sintéticos.*
 
 Vigía escucha solo en `127.0.0.1` y no tiene usuarios. Su modelo de seguridad
 está en [`SEGURIDAD.md`](SEGURIDAD.md). El manual
