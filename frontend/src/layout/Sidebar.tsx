@@ -164,7 +164,7 @@ function EntradasGrupo({
               <span
                 className={cn(
                   "ml-auto rounded-full px-1.5 text-xs font-semibold tabular-nums",
-                  activa ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground",
+                  activa ? "bg-primary-foreground text-primary" : "bg-muted text-muted-foreground",
                 )}
               >
                 {recuento}

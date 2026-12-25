@@ -15,7 +15,7 @@ import { useBatches } from "@/api/queries";
 import { formatoFecha } from "@/lib/metrics";
 import type { Batch, EstadoMotor, Evaluation } from "@/api/types";
 
-import { numeroLote } from "@/lib/fases";
+import { numeroLote, sinRepetirLote } from "@/lib/fases";
 import { FicheroLote } from "@/pages/datos/lote-fichero";
 import { esGrupoClase } from "@/lib/tipo-tarea";
 import { etiquetaLote } from "./etiquetas";
@@ -114,7 +114,10 @@ export function EvaluacionesMonitor({ evaluaciones: todas, projectId, cargando, 
               {!fase && b.dataset_name ? <span aria-hidden="true">·</span> : null}
               {!fase ? <FicheroLote nombre={b.dataset_name} /> : null}
             </span>
-            {fase ? <FicheroLote nombre={b.dataset_name} className="text-xs text-tertiary" /> : null}
+            {/* El nombre va debajo solo si no repite la fase de la línea de arriba. */}
+            {fase && sinRepetirLote(b.dataset_name, fase) ? (
+              <FicheroLote nombre={b.dataset_name} className="text-xs text-tertiary" />
+            ) : null}
             {marca}
           </div>
         );
