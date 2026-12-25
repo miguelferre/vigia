@@ -101,8 +101,8 @@ export function DetalleEvaluacion({ evaluacionId, open, onOpenChange }: DetalleE
         const m = info.getValue() as Measurement;
         if (m.threshold_low === null && m.threshold_high === null) return "—";
         const partes: string[] = [];
-        if (m.threshold_low !== null) partes.push(`≥ ${f(m.metric_key, m.threshold_low)}`);
-        if (m.threshold_high !== null) partes.push(`≤ ${f(m.metric_key, m.threshold_high)}`);
+        if (m.threshold_low !== null) partes.push(`mínimo ${f(m.metric_key, m.threshold_low)}`);
+        if (m.threshold_high !== null) partes.push(`máximo ${f(m.metric_key, m.threshold_high)}`);
         return partes.join(" / ");
       },
     },

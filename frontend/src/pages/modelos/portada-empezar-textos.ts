@@ -24,6 +24,6 @@ export const RUTA_DEMO = "/demo";
 
 export const AYUDA_CAMINOS = {
   alta: "Tus ficheros, tus umbrales: es el camino real.",
-  demo: "Un caso sintético de reumatología, sin tocar tus datos.",
+  demo: "Un caso sintético de derivación a Digestivo, sin tocar tus datos.",
   asistente: "Un asistente como Claude puede operar Vigía por ti.",
 } as const;

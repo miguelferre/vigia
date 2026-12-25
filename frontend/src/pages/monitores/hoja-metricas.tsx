@@ -82,8 +82,8 @@ export function HojaMetricas({ metrica, series }: HojaMetricasProps) {
                 {punto.threshold_low === null && punto.threshold_high === null
                   ? "—"
                   : [
-                      punto.threshold_low !== null ? `≥ ${f(punto.threshold_low)}` : null,
-                      punto.threshold_high !== null ? `≤ ${f(punto.threshold_high)}` : null,
+                      punto.threshold_low !== null ? `mínimo ${f(punto.threshold_low)}` : null,
+                      punto.threshold_high !== null ? `máximo ${f(punto.threshold_high)}` : null,
                     ]
                       .filter((v): v is string => v !== null)
                       .join(" / ")}

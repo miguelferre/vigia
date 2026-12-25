@@ -20,8 +20,8 @@ export interface TablaDiferenciasErrorProps {
 function textoUmbral(m: Measurement, formato: TablaDiferenciasErrorProps["formato"]): string {
   if (m.threshold_low === null && m.threshold_high === null) return "—";
   return [
-    m.threshold_low !== null ? `≥ ${formato(m.metric_key, m.threshold_low)}` : null,
-    m.threshold_high !== null ? `≤ ${formato(m.metric_key, m.threshold_high)}` : null,
+    m.threshold_low !== null ? `mínimo ${formato(m.metric_key, m.threshold_low)}` : null,
+    m.threshold_high !== null ? `máximo ${formato(m.metric_key, m.threshold_high)}` : null,
   ]
     .filter((v): v is string => v !== null)
     .join(" / ");
@@ -73,7 +73,7 @@ export function TablaDiferenciasError({ medidas, etiqueta, formato }: TablaDifer
               <StateBadge estado={m.state} size="sm" />
             </div>
             <span className="tabular-nums">
-              {valorTexto(m, formato)} · umbral {textoUmbral(m, formato)}
+              {valorTexto(m, formato)} · umbral: {textoUmbral(m, formato)}
             </span>
             <span className="text-muted-foreground">{enPalabras(m, formato)}</span>
           </li>

@@ -45,7 +45,7 @@ export function ProjectSelector() {
       value={projectId === null ? undefined : String(projectId)}
       onValueChange={(v) => setProjectId(Number(v))}
     >
-      <SelectTrigger className="w-52" aria-label="Modelo activo">
+      <SelectTrigger className="w-full max-w-52" aria-label="Modelo activo">
         {/* E4-01: el nombre largo se recorta con puntos suspensivos y se lee entero en `title`. */}
         <SelectValue placeholder="Elige un modelo">
           {activo ? (

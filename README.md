@@ -11,7 +11,7 @@ de la interacción con el sistema.
 
 Funciona con un motor de código abierto que mide equidad, calidad, deriva y
 explicabilidad. Un asistente de IA puede
-operarlo por MCP, y todo lo que hace queda en el diario.
+operarlo por MCP, y cada cambio que hace queda en el diario.
 
 ![Cuadro de mando de Vigía con datos sintéticos](docs/manual/img/cuadro.png)
 

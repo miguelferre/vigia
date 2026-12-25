@@ -71,7 +71,7 @@ def test_titulo_cx6_dice_que_compara_y_el_estadistico():
     titulo = titulo_cruzada("CX-6", "urgencias", value=0.098, reference=0.150, z=-6.18, n=300)
     assert titulo == (
         "Diferencia de tasa de correcciones por grupo sin alerta de equidad en urgencias: "
-        "override 9,8 % frente a 15,0 % en el resto (z -6,18)"
+        "override 9,8 % frente a 15,0 % en el resto"
     )
     assert "umbral" not in titulo
 
@@ -80,7 +80,7 @@ def test_titulos_de_las_demas_cruzadas():
     from vigia.app.services.alerting import titulo_cruzada
 
     assert titulo_cruzada("CX-1", "18-35", value=0.05, reference=0.2, z=-4.0, n=50) == (
-        "Tasa de correcciones en el grupo con más error en 18-35: override 5,0 % frente a 20,0 % en el resto (z -4,00)"
+        "Tasa de correcciones en el grupo con más error en 18-35: override 5,0 % frente a 20,0 % en el resto"
     )
     assert "de la referencia" in titulo_cruzada("CX-2", None, value=0.4, reference=0.2, z=4.5, n=90)
     cx5 = titulo_cruzada("CX-5", None, value=0.00002, reference=0.001, z=60.0, n=900)
@@ -100,7 +100,7 @@ def test_la_alerta_cx6_abre_con_titulo_de_comparacion_y_lo_conserva_en_observaci
     _evaluar_cruzadas(client, proyecto["id"])
     alerta = _alertas_cx6(session, proyecto["id"])[0]
     assert alerta.title.startswith("Diferencia de tasa de correcciones por grupo sin alerta de equidad en b: override ")
-    assert " frente a " in alerta.title and "en el resto (z " in alerta.title
+    assert " frente a " in alerta.title and alerta.title.endswith("en el resto")
     assert "umbral" not in alerta.title
     titulo = alerta.title
 

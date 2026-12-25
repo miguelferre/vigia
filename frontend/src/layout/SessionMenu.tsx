@@ -35,8 +35,8 @@ export function SessionMenu() {
       <PopoverTrigger asChild>
         <Button variant="outline" size="sm" className="gap-2" aria-label="Sesión">
           <UserRoundIcon className="size-4" aria-hidden="true" />
-          <span className="max-w-32 truncate">{actor}</span>
-          <span className="text-muted-foreground">· {ETIQUETA_ROL[role]}</span>
+          <span className="hidden max-w-32 truncate sm:inline">{actor}</span>
+          <span className="hidden text-muted-foreground sm:inline">· {ETIQUETA_ROL[role]}</span>
         </Button>
       </PopoverTrigger>
       <PopoverContent align="end" className="w-72">

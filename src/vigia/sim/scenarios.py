@@ -357,7 +357,7 @@ _CASO_DIGESTIVO_HUMAN_PARAMS: dict[str, Any] = {"k_sub": {"18-35": 0.5}}
 _CASO_DIGESTIVO = Scenario(
     key="caso_digestivo",
     title="Caso Digestivo",
-    domain="reuma",
+    domain="digestivo",
     description=(
         "Guion de la demo guiada: cinco semanas de línea base de un "
         "servicio, un lote con cambio en la población atendida y el lote "

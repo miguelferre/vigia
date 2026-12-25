@@ -25,7 +25,7 @@ import { etiquetaEtapa } from "./etapa";
 import { esRetirada } from "./alertas-utils";
 
 /**
- * Umbral en texto corto ("umbral ≥ 0,600" / "umbral ≤ 0,150"), como en el
+ * Umbral en texto corto («umbral: mínimo 0,600» / «umbral: máximo 0,150»), como en el
  * artboard. `Alert` no trae el umbral (vive en la medida de la evaluación,
  * no en la fila): `index.tsx` ya pide las evaluaciones de las alertas
  * visibles para la columna "Lote", así que se reutiliza esa misma petición
@@ -33,8 +33,8 @@ import { esRetirada } from "./alertas-utils";
  */
 function textoUmbral(m: Measurement | undefined, formato: FormatoValor): string | null {
   if (!m) return null;
-  if (m.threshold_low !== null) return `umbral ≥ ${formato(m.metric_key, m.threshold_low)}`;
-  if (m.threshold_high !== null) return `umbral ≤ ${formato(m.metric_key, m.threshold_high)}`;
+  if (m.threshold_low !== null) return `umbral: mínimo ${formato(m.metric_key, m.threshold_low)}`;
+  if (m.threshold_high !== null) return `umbral: máximo ${formato(m.metric_key, m.threshold_high)}`;
   return null;
 }
 
@@ -114,11 +114,16 @@ export function columnasAlertas({
         // dentro del propio título (`vigia.human.cross_alerts`): repetirlos
         // debajo duplicaría la misma cifra dos veces.
         if (a.monitor_type === "cross") {
-          return <span className="font-semibold">{a.title}</span>;
+          return <span className="block min-w-56 font-semibold">{a.title}</span>;
+        }
+        // El título ya dice el valor y el umbral con palabras (`alerting._titulo`):
+        // la segunda línea solo sale si el título no trae ninguna cifra.
+        if (/\d,\d/.test(a.title)) {
+          return <span className="block min-w-56 font-semibold">{a.title}</span>;
         }
         const m = medidaDeAlerta(a);
         return (
-          <div className="flex flex-col gap-0.5">
+          <div className="flex min-w-56 flex-col gap-0.5">
             <span className="font-semibold">{a.title}</span>
             <span className="text-md text-tertiary tabular-nums">
               {formato(a.metric_key, a.last_value)}
@@ -147,14 +152,17 @@ export function columnasAlertas({
         const origenBorrado = a.origin_batch_id !== null && a.origin_batch_seq === null;
         const seq = a.origin_batch_seq ?? seqUltimo;
         const fase = a.origin_batch_seq !== null ? a.origin_phase_label : faseUltimo;
-        if (seq === null && !origenBorrado) return <span className="text-tertiary">n/d</span>;
+        // Las alertas cruzadas miran el registro de uso entero, no un lote.
+        if (seq === null && !origenBorrado) {
+          return <span className="whitespace-nowrap text-tertiary">{a.monitor_type === "cross" ? "Todo el registro" : "Sin lote"}</span>;
+        }
         const otroUltimo =
           seqUltimo !== null && (origenBorrado || (a.origin_batch_seq !== null && seqUltimo !== a.origin_batch_seq));
         // El nombre del fichero va aparte, salvo que repita la fase de la línea de arriba.
         const fichero = sinRepetirLote(ficheroDeAlerta(a), etiquetaFase(fase));
         return (
           <div className="flex flex-col">
-            <span title="El número cuenta la línea base como lote 1">
+            <span className="whitespace-nowrap" title="El número cuenta la línea base como lote 1">
               {origenBorrado ? "Lote borrado" : `${numeroLote(seq)}${etiquetaFase(fase) ? ` · ${etiquetaFase(fase)}` : ""}`}
             </span>
             {!origenBorrado && fichero ? <span className="text-xs text-tertiary">{fichero}</span> : null}

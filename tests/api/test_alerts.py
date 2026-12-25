@@ -294,7 +294,7 @@ def test_titulo_recalcula_la_etiqueta_al_servir_sin_migrar_la_fila(client: TestC
         group_code="18-35",
         severity="media",
         status="abierta",
-        title="DI x 100 en 18-35: 0,631 (umbral >= 0,600)",
+        title="DI x 100 en 18-35: 0,631 (umbral: mínimo 0,600)",
     )
     session.add(fila)
     session.commit()
@@ -304,7 +304,7 @@ def test_titulo_recalcula_la_etiqueta_al_servir_sin_migrar_la_fila(client: TestC
     detalle = client.get(f"/api/alerts/{fila.id}").json()
     assert "Diferencia de tasa de falsos negativos" in detalle["title"]
     assert "0,631" in detalle["title"]
-    assert "umbral >= 0,600" in detalle["title"]
+    assert "umbral: mínimo 0,600" in detalle["title"]
 
     session.refresh(fila)
     assert fila.title == titulo_en_bd  # la fila no se ha tocado, solo lo servido

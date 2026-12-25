@@ -20,7 +20,7 @@ import { mensajeDeError } from "@/api/client";
 import { Button } from "@/components/ui/button";
 import { PageHeader } from "@/components/vigia";
 import { useBatches, useProjectState } from "@/api/queries";
-import { componerLote, etiquetaLote, numeroLote } from "@/lib/fases";
+import { componerLote, etiquetaLote, numeroLote, sinRepetirLote } from "@/lib/fases";
 import { formatoRelativo } from "@/lib/fechas";
 import { useTitulo } from "@/hooks/useTitulo";
 import { useCan, useSession } from "@/session/session";
@@ -54,7 +54,9 @@ function DescripcionCabecera({ projectId }: { projectId: number }) {
     <span>
       Último lote evaluado: {componerLote(numeroLote(ultimo.seq), nombreDe(ultimo.id), etiquetaLote(ultimo.phase_label))}{" "}
       · {formatoRelativo(ultimo.created_at)}
-      {primero ? ` · línea base: lote ${componerLote(numeroLote(primero.seq), nombreDe(primero.id))}` : ""}
+      {primero
+        ? ` · línea base: lote ${componerLote(numeroLote(primero.seq), sinRepetirLote(nombreDe(primero.id), "Línea base"))}`
+        : ""}
     </span>
   );
 }

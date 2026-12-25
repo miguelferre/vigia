@@ -36,6 +36,7 @@ from fastapi import HTTPException
 from sqlmodel import Session, select
 
 from vigia.app.bus import EventBus
+from vigia.app.content_loader import fase_label
 from vigia.app.errores import no_encontrado
 from vigia.app.events import ACTOR_SISTEMA, Actor, record_event
 from vigia.app.jobs import JobContext
@@ -414,7 +415,9 @@ def _registrar_dataset_fase(
         filename=f"{phase.key}_combined.json",
         kind="combined",
         role=role,
-        name=f"{phase.key} (guion, combinado)",
+        # El nombre visible es la etiqueta de la fase («Casos nuevos»), no la
+        # clave interna del guion; los guiones sin etiqueta conservan la clave.
+        name=fase_label(phase.key) or f"{phase.key} (guion)",
         source="demo",
         data_dir=data_dir,
         actor=_SISTEMA,

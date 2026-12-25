@@ -92,7 +92,7 @@ def test_la_cola_se_conserva_al_reconstruir_el_titulo_servido(session: Session):
         updated_at="2026-10-02T10:00:00+00:00",
     )
     assert alerting._titulo_actual(session, alerta) == (
-        "Deriva de características: 0,203 (umbral <= 0,150), máximo en canal_presentacion (0,203), "
+        "Deriva de características: 0,203 (umbral: máximo 0,150), máximo en canal_presentacion (0,203), "
         "categoría nueva: app"
     )
 
@@ -101,7 +101,7 @@ def test_la_alerta_de_deriva_abierta_por_el_motor_nombra_la_variable(client: Tes
     """De punta a punta con el guion de demo: el KS de `Age` (0,189) da el máximo."""
     proyecto, _base, _evento = _linea_base_y_evento(client, "c11-3-titulo-deriva")
     alerta = next(a for a in _alertas(client, proyecto["id"]) if a["metric_key"] == "feature_drift_score")
-    assert alerta["title"].startswith("Deriva de características: 0,189 (umbral <= 0,150)")
+    assert alerta["title"].startswith("Deriva de características: 0,189 (umbral: máximo 0,150)")
     assert "máximo en Age (0,189)" in alerta["title"]
     detalle = client.get(f"/api/alerts/{alerta['id']}").json()
     assert "máximo en Age (0,189)" in detalle["title"]

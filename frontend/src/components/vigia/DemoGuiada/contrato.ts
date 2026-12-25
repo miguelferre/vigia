@@ -51,13 +51,13 @@ export const MODEL_KIND_SIMULADO = "sim_logistic";
 
 /**
  * Lo que «Crear modelo» precarga con `?demo=crear` (paso 1 de la demo guiada):
- * la etiqueta favorable es 1 = «derivar». El dominio es `reuma`, como el del guion
- * `caso_digestivo` en `sim/scenarios.py`: Digestivo es capa de nombres
- * y no un dominio técnico.
+ * la etiqueta favorable es 1 = «derivar». El dominio es `digestivo`, como el del
+ * guion `caso_digestivo` en `sim/scenarios.py`: solo cambia el texto de la
+ * tarjeta del modelo; el simulador es el mismo en los dos dominios.
  */
 export const PRECARGA_CREAR_DEMO = {
   name: "Derivación a Digestivo (demo)",
-  domain: "reuma",
+  domain: "digestivo",
   model_kind: MODEL_KIND_SIMULADO,
   favorable_label: 1,
 } as const;

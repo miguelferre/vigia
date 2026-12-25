@@ -156,12 +156,19 @@ function EntradasGrupo({
           : entrada.etiqueta === "Alertas"
             ? recuentos.total
             : undefined;
-        const contenido = (
+        const contenido = (activa: boolean) => (
           <>
             <Icono className="size-4 shrink-0" aria-hidden="true" />
             {!colapsada ? <span className="truncate">{entrada.etiqueta}</span> : null}
             {!colapsada && typeof recuento === "number" && recuento > 0 ? (
-              <span className="ml-auto text-xs tabular-nums text-muted-foreground">{recuento}</span>
+              <span
+                className={cn(
+                  "ml-auto rounded-full px-1.5 text-xs font-semibold tabular-nums",
+                  activa ? "bg-primary-foreground/20 text-primary-foreground" : "bg-muted text-muted-foreground",
+                )}
+              >
+                {recuento}
+              </span>
             ) : null}
           </>
         );
@@ -177,7 +184,7 @@ function EntradasGrupo({
               cn(base, isActive ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-muted")
             }
           >
-            {contenido}
+            {({ isActive }) => contenido(isActive)}
           </NavLink>
         );
       })}

@@ -381,7 +381,7 @@ def test_el_titulo_se_reescribe_con_el_ultimo_valor_y_el_umbral_vigente(client: 
     alerta = next(
         a for a in _alertas(client, proyecto["id"]) if a["metric_key"] == "false_negative_rate_difference"
     )
-    assert "umbral <= 0,550" in alerta["title"]
+    assert "umbral: máximo 0,550" in alerta["title"]
     equidad = next(m for m in client.get(f"/api/projects/{proyecto['id']}").json()["monitors"] if m["type"] == "fairness")
     resp = client.patch(
         f"/api/monitors/{equidad['id']}",
@@ -403,11 +403,11 @@ def test_el_titulo_se_reescribe_con_el_ultimo_valor_y_el_umbral_vigente(client: 
     assert resp.status_code == 200, resp.text
     # PATCH no toca títulos: se ajustan en la siguiente evaluación.
     sin_tocar = client.get(f"/api/alerts/{alerta['id']}").json()
-    assert "umbral <= 0,550" in sin_tocar["title"]
+    assert "umbral: máximo 0,550" in sin_tocar["title"]
     _evaluar(client, evento["batch_id"])
     tocada = client.get(f"/api/alerts/{alerta['id']}").json()
-    assert "umbral <= 0,070" in tocada["title"]
-    assert "umbral <= 0,550" not in tocada["title"]
+    assert "umbral: máximo 0,070" in tocada["title"]
+    assert "umbral: máximo 0,550" not in tocada["title"]
 
 
 def test_borrar_un_lote_recalcula_el_titulo_con_el_valor_y_el_umbral_de_la_evaluacion_anterior(
@@ -419,7 +419,7 @@ def test_borrar_un_lote_recalcula_el_titulo_con_el_valor_y_el_umbral_de_la_evalu
         a for a in _alertas(client, proyecto["id"]) if a["metric_key"] == "false_negative_rate_difference"
     )
     titulo_inicial = alerta["title"]
-    assert "umbral <= 0,550" in titulo_inicial
+    assert "umbral: máximo 0,550" in titulo_inicial
     equidad = next(m for m in client.get(f"/api/projects/{proyecto['id']}").json()["monitors"] if m["type"] == "fairness")
     resp = client.patch(
         f"/api/monitors/{equidad['id']}",
@@ -444,13 +444,13 @@ def test_borrar_un_lote_recalcula_el_titulo_con_el_valor_y_el_umbral_de_la_evalu
     r_otro = _ingerir(client, otro["dataset"]["id"])
     _evaluar(client, r_otro["batch_id"])
     con_lote = client.get(f"/api/alerts/{alerta['id']}").json()
-    assert "umbral <= 0,070" in con_lote["title"]
+    assert "umbral: máximo 0,070" in con_lote["title"]
 
     assert _borrar_lote(client, r_otro["batch_id"]).status_code == 204
     despues = client.get(f"/api/alerts/{alerta['id']}").json()
     assert despues["status"] == alerta["status"]
     assert despues["title"] == titulo_inicial
-    assert "umbral <= 0,070" not in despues["title"]
+    assert "umbral: máximo 0,070" not in despues["title"]
 
 
 # --- Favorable validado --------------------------------------------------

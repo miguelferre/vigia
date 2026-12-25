@@ -79,7 +79,7 @@ export function TarjetaClasesPredichas({ evaluacion, favorableLabel, medida, dom
       ) : null}
       <p className="text-xs text-muted-foreground">
         Deriva de las predicciones <span className="font-semibold">{formatoNumero(medida?.value ?? null, 3)}</span>
-        {medida?.threshold_high != null ? ` (umbral ≤ ${formatoNumero(medida.threshold_high, 3)})` : ""}
+        {medida?.threshold_high != null ? ` (umbral: máximo ${formatoNumero(medida.threshold_high, 3)})` : ""}
         {" · "}
         {tramos[1]}: <span className="font-semibold">{formatoCorto(baseBase1, 1)} %</span>
         {" → "}

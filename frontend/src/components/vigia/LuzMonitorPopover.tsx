@@ -83,7 +83,7 @@ export function DetallePopover({ tipo, estado, lote, abiertas, ultimaEvaluacion,
         <span className="text-[var(--foreground-tertiary)]">
           {metricLabel(metrica.metric_key)} {formato(metrica.metric_key, metrica.value)}
           {typeof metrica.threshold_value === "number"
-            ? ` · umbral ${metrica.threshold_kind === "lower" ? "≥" : "≤"} ${esMedidaEnUnidad(metrica.metric_key) ? formato(metrica.metric_key, metrica.threshold_value) : formatoCorto(metrica.threshold_value)}`
+            ? ` · umbral: ${metrica.threshold_kind === "lower" ? "mínimo" : "máximo"} ${esMedidaEnUnidad(metrica.metric_key) ? formato(metrica.metric_key, metrica.threshold_value) : formatoCorto(metrica.threshold_value)}`
             : ""}
         </span>
       ) : null}

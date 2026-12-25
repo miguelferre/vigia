@@ -123,7 +123,14 @@ export function GraficaSeveridad({ filas, tramo, onClicTramo }: GraficaSeveridad
           {filaTramo && filas.some((f) => f.etiqueta === filaTramo.etiqueta) ? (
             <ReferenceLine x={filaTramo.etiqueta} stroke="var(--primary)" strokeDasharray="4 4" />
           ) : null}
-          <XAxis dataKey="etiqueta" tickLine={false} axisLine={false} interval={0} tick={{ fontSize: 10 }} />
+          <XAxis
+            dataKey="etiqueta"
+            tickLine={false}
+            axisLine={false}
+            interval="preserveStartEnd"
+            minTickGap={6}
+            tick={{ fontSize: 10 }}
+          />
           <YAxis
             domain={[0, 1]}
             ticks={[0, 0.25, 0.5, 0.75, 1]}

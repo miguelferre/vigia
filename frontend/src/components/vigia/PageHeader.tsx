@@ -33,6 +33,19 @@ export interface PageHeaderProps {
   className?: string;
 }
 
+/** Un rango («18-35») no se parte al final de la línea del título. */
+function sinPartirRangos(titulo: string): ReactNode {
+  return titulo.split(/(\d+-\d+)/).map((parte, i) =>
+    i % 2 === 1 ? (
+      <span key={i} className="whitespace-nowrap">
+        {parte}
+      </span>
+    ) : (
+      parte
+    ),
+  );
+}
+
 export function PageHeader({
   titulo,
   descripcion,
@@ -62,8 +75,8 @@ export function PageHeader({
         </nav>
       ) : null}
       <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex flex-col gap-1">
-          <h1 className="font-display text-2xl font-semibold tracking-[-0.15px]">{titulo}</h1>
+        <div className="flex min-w-0 flex-1 basis-80 flex-col gap-1">
+          <h1 className="font-display text-2xl font-semibold tracking-[-0.15px]">{sinPartirRangos(titulo)}</h1>
           {descripcion ? (
             <div className="max-w-prose text-sm text-muted-foreground">{descripcion}</div>
           ) : null}
@@ -77,7 +90,7 @@ export function PageHeader({
             </span>
           ) : null}
         </div>
-        {acciones ? <div className="flex flex-wrap items-center gap-2">{acciones}</div> : null}
+        {acciones ? <div className="flex max-w-full flex-wrap items-center gap-2">{acciones}</div> : null}
       </div>
     </header>
   );

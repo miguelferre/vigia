@@ -23,6 +23,8 @@
   --color-muted: var(--muted);
   --color-muted-foreground: var(--muted-foreground);
   --color-border: var(--border);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
   --color-ring: var(--ring);
   --color-chip-active: var(--chip-active);
   --color-chip-active-foreground: var(--chip-active-foreground);
@@ -51,6 +53,48 @@
   --radius-lg: 0.75rem;
   --radius-md: 0.5rem;
   --radius-sm: 0.25rem;
+}
+
+/* Tailwind 4 pinta con `currentColor` todo borde sin color propio, y las
+   líneas de tabla y de caja salían casi negras. El borde por defecto pasa a
+   ser `--border`; las filas de tabla usan `--line-2` (ver `ui/table.tsx`). */
+@layer base {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--border);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p,
+  li,
+  dd,
+  figcaption {
+    text-wrap: pretty;
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 body {

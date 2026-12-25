@@ -57,7 +57,7 @@ export function DataTableFila<T extends object>({
         transition={{ duration: reducirMovimiento ? 0 : 0.35 }}
         data-recien={resaltada ? "true" : undefined}
         className={cn(
-          "border-t border-border transition-colors duration-[1500ms] motion-reduce:transition-none",
+          "border-t border-line-2 transition-colors duration-[1500ms] motion-reduce:transition-none",
           onRowClick ? "cursor-pointer hover:bg-muted" : "hover:bg-muted/60",
         )}
         style={resaltada ? { backgroundColor: "var(--accent)" } : undefined}

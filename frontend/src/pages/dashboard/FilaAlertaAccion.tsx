@@ -36,8 +36,8 @@ function useUmbralAlerta(alerta: Alert): string | null {
   );
   if (!medida) return null;
   const partes: string[] = [];
-  if (medida.threshold_low !== null) partes.push(`≥ ${formato(medida.metric_key, medida.threshold_low)}`);
-  if (medida.threshold_high !== null) partes.push(`≤ ${formato(medida.metric_key, medida.threshold_high)}`);
+  if (medida.threshold_low !== null) partes.push(`mínimo ${formato(medida.metric_key, medida.threshold_low)}`);
+  if (medida.threshold_high !== null) partes.push(`máximo ${formato(medida.metric_key, medida.threshold_high)}`);
   return partes.length > 0 ? partes.join(" y ") : null;
 }
 
@@ -55,7 +55,7 @@ export function FilaAlerta({ alerta, onRevisar }: { alerta: Alert; onRevisar: ()
       <TableCell>
         <StateBadge estado={estadoDeSeveridad(alerta.severity)} texto={etiquetaSeveridad(alerta.severity)} size="sm" />
       </TableCell>
-      <TableCell className="max-w-72 whitespace-normal">
+      <TableCell className="max-w-72 min-w-56 whitespace-normal">
         <p className="font-semibold leading-snug">{alerta.title}</p>
         {/* `Event.titulo`/`Alert.title` (backend) ya incluyen valor y umbral
             entre paréntesis en la mayoría de plantillas (`app/events_titulos.py`):
@@ -64,7 +64,7 @@ export function FilaAlerta({ alerta, onRevisar }: { alerta: Alert; onRevisar: ()
         {!/\d,\d/.test(alerta.title) ? (
           <p className="text-xs text-muted-foreground">
             {formato(alerta.metric_key, alerta.last_value)}
-            {umbral ? ` · umbral ${umbral}` : ""}
+            {umbral ? ` · umbral: ${umbral}` : ""}
           </p>
         ) : null}
       </TableCell>
@@ -80,8 +80,10 @@ export function FilaAlerta({ alerta, onRevisar }: { alerta: Alert; onRevisar: ()
               </span>
             ) : null}
           </div>
+        ) : alerta.monitor_type === "cross" ? (
+          "Todo el registro"
         ) : (
-          "n/d"
+          "Sin lote"
         )}
       </TableCell>
       <TableCell className="text-sm text-muted-foreground">{etiquetaEtapa(alerta)}</TableCell>

@@ -13,7 +13,7 @@ def _proyecto():
 def test_d2_el_titulo_del_mae_usa_los_decimales_de_la_interfaz():
     t = _titulo(None, _proyecto(), "quality", metric_key="mean_absolute_error", group_code=None,
                 value=7.43812, threshold_low=None, threshold_high=5.9123)
-    assert t == "Error absoluto medio (MAE): 7,44 horas por semana (umbral <= 5,91)", t
+    assert t == "Error absoluto medio (MAE): 7,44 horas por semana (umbral: máximo 5,91)", t
     assert "7,438" not in t
 
 
@@ -26,4 +26,4 @@ def test_d2_decimales_por_magnitud():
 def test_d2_una_medida_sin_unidad_conserva_tres_decimales():
     t = _titulo(None, _proyecto(), "quality", metric_key="r2", group_code=None,
                 value=0.73591, threshold_low=0.7, threshold_high=None)
-    assert "0,736" in t and "(umbral >= 0,700)" in t, t
+    assert "0,736" in t and "(umbral: mínimo 0,700)" in t, t

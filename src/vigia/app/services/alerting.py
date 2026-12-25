@@ -12,6 +12,7 @@ una alerta: eso exige actor y motivo (`close`).
 from __future__ import annotations
 
 import math
+import re
 import uuid
 from datetime import datetime, timedelta
 from typing import Any
@@ -242,7 +243,10 @@ def _titulo(
     threshold_high: float | None,
     detalle: str | None = None,
 ) -> str:
-    """`"<etiqueta de la métrica> en <etiqueta del grupo>: <valor> (umbral <umbral>)"`.
+    """`"<etiqueta de la métrica> en <etiqueta del grupo>: <valor> (umbral: <umbral>)"`.
+
+    El umbral va con palabras («máximo 0,300», «mínimo 20,000», «entre 0,100 y
+    0,300»), no con `<=` y `>=`.
 
     La etiqueta del grupo es el propio `group_code` cuando la medida lo trae (fairness
     por subgrupo, cruzadas); si no lo trae y el monitor es `fairness`, sale del mapeo
@@ -267,15 +271,35 @@ def _titulo(
     sufijo = f" {unidad}" if unidad else ""
     num = _numero_unidad_es if metric_key in CLAVES_EN_UNIDAD else _numero_es
     valor_txt = "n/d" if value is None else num(value) + sufijo
-    partes: list[str] = []
-    if threshold_low is not None:
-        partes.append(f">= {num(threshold_low)}")
-    if threshold_high is not None:
-        partes.append(f"<= {num(threshold_high)}")
-    umbral_txt = " y ".join(partes) if partes else "n/d"
+    if threshold_low is not None and threshold_high is not None:
+        umbral_txt = f"entre {num(threshold_low)} y {num(threshold_high)}"
+    elif threshold_low is not None:
+        umbral_txt = f"mínimo {num(threshold_low)}"
+    elif threshold_high is not None:
+        umbral_txt = f"máximo {num(threshold_high)}"
+    else:
+        umbral_txt = "sin fijar"
     base = etiqueta_metrica if grupo_txt is None else f"{etiqueta_metrica} en {grupo_txt}"
     cola = f", {detalle}" if detalle else ""
-    return f"{base}: {valor_txt} (umbral {umbral_txt}){cola}"
+    return f"{base}: {valor_txt} (umbral: {umbral_txt}){cola}"
+
+
+# Títulos guardados antes de escribir el umbral con palabras: «(umbral <= 0,300)»,
+# «(umbral >= 20,000)», «(umbral >= 0,100 y <= 0,300)» y «(umbral n/d)». La fila
+# no se toca: `_titulo_actual` los sirve ya con la forma nueva.
+_RE_UMBRAL_SIMBOLOS = re.compile(r"\(umbral (>=|<=) ([^()]+?)(?: y <= ([^()]+?))?\)")
+_RE_Z_CRUZADA = re.compile(r"( en el resto| de la referencia) \(z -?\d+,\d+\)$")
+
+
+def _umbral_en_palabras(resto: str) -> str:
+    def _cambia(m: re.Match[str]) -> str:
+        signo, primero, segundo = m.group(1), m.group(2), m.group(3)
+        if segundo is not None:
+            return f"(umbral: entre {primero} y {segundo})"
+        return f"(umbral: {'mínimo' if signo == '>=' else 'máximo'} {primero})"
+
+    resto = _RE_UMBRAL_SIMBOLOS.sub(_cambia, resto).replace("(umbral n/d)", "(umbral: sin fijar)")
+    return _RE_Z_CRUZADA.sub(r"\1", resto)
 
 
 def _detalle_deriva_clase(result: Any) -> str | None:
@@ -372,11 +396,15 @@ def _titulo_actual(session: Session, a: Alert) -> str:
     umbral, que `Alert` no repite en columnas propias): no se toca la fila,
     solo lo que se sirve. Un título con formato inesperado (sin `": "`, por
     ejemplo uno puesto a mano en un test) se devuelve sin tocar.
+
+    El resto guardado con la forma antigua («umbral <= 0,300», «(z -3,60)» en
+    las cruzadas) se sirve con la nueva: `_umbral_en_palabras`.
     """
     partes = a.title.split(": ", 1)
     if len(partes) != 2:
         return a.title
     _base_vieja, resto = partes
+    resto = _umbral_en_palabras(resto)
     etiqueta_metrica = _etiqueta_metrica(a.metric_key)
     if a.monitor_type in ("quality", "drift"):
         grupo_txt: str | None = None
@@ -410,19 +438,20 @@ def titulo_cruzada(
     n: int | None = None,
 ) -> str:
     """Título de una alerta cruzada con lo que compara y el
-    estadístico que dispara, no el «valor (umbral <= referencia)» genérico, que
-    se leía como dentro del umbral (el valor es la tasa del grupo y la
+    estadístico que dispara, no el «valor (umbral: máximo referencia)» genérico,
+    que se leía como dentro del umbral (el valor es la tasa del grupo y la
     referencia, la del resto, no un límite). Ejemplo CX-6: «Un grupo recibe más
     correcciones y equidad no avisa en urgencias: override 9,8 % frente a 15,0 %
-    en el resto (z -6,18)»."""
+    en el resto». En CX-1, CX-2 y CX-6 el título dice las dos tasas y no la
+    desviación z, que se lee en la capa humana y en el cálculo de la alerta."""
     base = _etiqueta_metrica(regla)
     if grupo is not None:
         base = f"{base} en {grupo}"
     z_txt = f" (z {_z_es(z)})" if z is not None else ""
     if regla in ("CX-1", "CX-6") and value is not None and reference is not None:
-        resto = f"override {_pct_es(value)} frente a {_pct_es(reference)} en el resto{z_txt}"
+        resto = f"override {_pct_es(value)} frente a {_pct_es(reference)} en el resto"
     elif regla == "CX-2" and value is not None and reference is not None:
-        resto = f"override {_pct_es(value)} frente a {_pct_es(reference)} de la referencia{z_txt}"
+        resto = f"override {_pct_es(value)} frente a {_pct_es(reference)} de la referencia"
     elif regla == "CX-5" and value is not None:
         p_txt = "< 0,0001" if value < 0.0001 else f"{value:.4f}".replace(".", ",")
         umbral = f", umbral < {_numero_es(reference)}" if reference is not None else ""
