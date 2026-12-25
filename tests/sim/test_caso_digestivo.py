@@ -26,8 +26,10 @@ def test_caso_digestivo_tiene_siete_fases_con_esas_claves():
 def test_caso_digestivo_titulo_y_dominio_tecnico():
     scenario = get_scenario("caso_digestivo")
     assert scenario.title == "Caso Digestivo"
-    # El dominio técnico es reuma; Digestivo es capa de nombres.
-    assert scenario.domain == "reuma"
+    # El dominio es `digestivo` desde el 2026-12-25: solo cambia el texto de la
+    # tarjeta del modelo. El simulador y los enlatados siguen siendo los de
+    # escenario 1 (pruebas de abajo).
+    assert scenario.domain == "digestivo"
 
 
 def test_caso_digestivo_fases_tienen_enlatado_de_escenario_1():
